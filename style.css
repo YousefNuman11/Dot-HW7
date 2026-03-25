@@ -1,0 +1,192 @@
+ * {
+      margin: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }  
+    body{
+        background-color: #352114;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    .container>* {
+        padding: 10px;
+        background-color: steelblue;
+    }
+
+    .container{
+        width: min(100%, 800px);
+        min-height: 400px;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(6, 1fr);
+        grid-template-areas: 
+            "one one two"
+            "one one two"
+            "one one two"
+            "three four two"
+            "three four five"
+            "three four five";
+    }
+
+    div{
+        border-radius: 15px;
+    }
+
+    .one {
+        grid-area: one;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #fdbf27;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .one .desc{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .one::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 180px;
+    background-image: url(./flash-big.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 0;
+    }
+
+    .one .heading, .one .desc{
+        position: relative;
+        z-index: 1;
+    }
+
+
+    .two {
+        grid-area: two;
+        background-image: url(./first.jpg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .two .two-desc{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .three {
+        grid-area: three;
+        background-image: url(./first.jpg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+    }
+    .four {
+        grid-area: four;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(107, 33, 33);
+    }
+    
+    .four ul{
+        list-style: none;
+        color: white;
+        text-align: center;
+        padding: 0px;
+        margin: 0px;
+    }
+
+
+    .five {
+        grid-area: five;
+        background-color: darkgreen;
+    }
+
+    @media (max-width: 900px) {
+        body {
+            align-items: flex-start;
+        }
+
+        .container {
+            min-height: unset;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(6, minmax(70px, auto));
+            grid-template-areas:
+                "one one"
+                "one one"
+                "two two"
+                "two two"
+                "three four"
+                "five five";
+        }
+
+        .one::after {
+            left: 78%;
+            width: 220px;
+            height: 140px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 1rem;
+        }
+
+        .container {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            grid-template-areas:
+                "one"
+                "two"
+                "three"
+                "four"
+                "five";
+        }
+
+        .container > * {
+            min-height: 150px;
+        }
+
+        .one::after {
+            left: 72%;
+            width: 180px;
+            height: 110px;
+        }
+
+        .one .desc {
+            gap: 0.5rem;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .two .two-desc {
+            justify-content: center;
+            gap: 0.75rem;
+        }
+    }
+
+
+    
